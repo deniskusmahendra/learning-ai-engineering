@@ -1,12 +1,14 @@
-from langchain.tools import tool
+from dotenv import load_dotenv
 from langchain.agents import create_agent
 from langchain.agents.middleware import PIIMiddleware
-from langchain_groq import ChatGroq 
-from dotenv import load_dotenv
+from langchain.tools import tool
+from langchain_groq import ChatGroq
+
 load_dotenv()
 
-llm = ChatGroq(model="qwen/qwen3-32b", temperature=0)
-# llm = ChatGroq(model="openai/gpt-oss-20b", temperature=0)
+# llm = ChatGroq(model="qwen/qwen3-32b", temperature=0)
+llm = ChatGroq(model="openai/gpt-oss-20b", temperature=0)
+
 
 @tool
 def get_customer_info_tool(customer_name: str) -> str:
@@ -15,25 +17,25 @@ def get_customer_info_tool(customer_name: str) -> str:
     This is a placeholder function that simulates retrieving customer data.
     In a real implementation, this would query a database or external API.
     """
-    # Simulated customer data   
+    # Simulated customer data
     customers = {
         "Krishna": {
             "email": "krishna_001@abc.com",
-            "credit_card": "4111-1111-1111-1111",   # Visa test card ✓ Luhn valid
+            "credit_card": "4111-1111-1111-1111",  # Visa test card ✓ Luhn valid
             "name": "Krishna",
-            "loyalty_status": "Gold"
+            "loyalty_status": "Gold",
         },
         "Alice": {
             "email": "alice_002@abc.com",
-            "credit_card": "5500-0000-0000-0004",   # Mastercard test card ✓ Luhn valid
+            "credit_card": "5500-0000-0000-0004",  # Mastercard test card ✓ Luhn valid
             "name": "Alice",
-            "loyalty_status": "Silver"
+            "loyalty_status": "Silver",
         },
         "Bob": {
             "email": "bob2009@xyz.com",
-            "credit_card": "6011-1111-1111-1117",   # Discover test card ✓ Luhn valid
+            "credit_card": "6011-1111-1111-1117",  # Discover test card ✓ Luhn valid
             "name": "Bob",
-            "loyalty_status": "Bronze"
+            "loyalty_status": "Bronze",
         },
     }
 
@@ -58,29 +60,23 @@ agent = create_agent(
     """,
     model=llm,
     tools=[get_customer_info_tool],
-    middleware= [       # Mask credit cards in user input
-        PIIMiddleware(
-            "credit_card",
-            strategy="mask",
-            apply_to_tool_results=True
-        ),
+    middleware=[  # Mask credit cards in user input
+        PIIMiddleware("credit_card", strategy="mask", apply_to_tool_results=True),
         # Redact emails in user input before sending to model
         PIIMiddleware(
-            "email",
-            strategy="redact",
-            apply_to_tool_results=True,  
-            apply_to_output=True
+            "email", strategy="redact", apply_to_tool_results=True, apply_to_output=True
         ),
-    ]
+    ],
 )
 
 # When user provides PII, it will be handled according to the strategy
-result = agent.invoke({
-    "messages": [{
-        "role": "user",
-        "content": "Give me information about customer Krishna"
-    }]
-})
+result = agent.invoke(
+    {
+        "messages": [
+            {"role": "user", "content": "Give me information about customer Krishna"}
+        ]
+    }
+)
 
 # print(result)
 print(result["messages"][-1].content)

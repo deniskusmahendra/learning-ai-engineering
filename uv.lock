@@ -2590,6 +2590,12 @@ dependencies = [
     { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform != 'darwin'" },
 ]
 
+[package.dev-dependencies]
+dev = [
+    { name = "ipykernel" },
+    { name = "notebook" },
+]
+
 [package.metadata]
 requires-dist = [
     { name = "cerebras-cloud-sdk", specifier = ">=1.91.0" },
@@ -2616,6 +2622,12 @@ requires-dist = [
     { name = "sentence-transformers", specifier = ">=6.2.0" },
     { name = "streamlit", specifier = ">=1.66.1" },
     { name = "torch", specifier = ">=2.15.0", index = "https://download.pytorch.org/whl/cpu" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "ipykernel", specifier = ">=7.4.0" },
+    { name = "notebook", specifier = ">=7.6.3" },
 ]
 
 [[package]]

@@ -58,5 +58,5 @@ evaluate(
     client=client,
     data=dataset_name,
     evaluators=[semantic_match],
-    experiment_prefix="inventory_agent_evaluation_qwen3-32b"
+    experiment_prefix="inventory_agent_evaluation_qwen/qwen3.8-27b",
 )

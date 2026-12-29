@@ -53,4 +53,9 @@ torch = { index = "pytorch-cpu" }
 dev = [
     "ipykernel>=7.4.0",
     "notebook>=7.6.3",
+    "ruff>=0.17.8",
 ]
+
+[tool.ruff.lint]
+extend-select = ["I"]
+unfixable = ["F401"]
